@@ -1,7 +1,11 @@
 name: Build and Push Docker image
 
 run-name: Build and Push Docker image by ${{ github.actor }}
-on: [push]
+on:
+  push:
+    # Every build overwrites :latest, so update branches must not build.
+    branches-ignore: ["dependabot/**"]
+    tags: ["**"]
 
 jobs:
   build-and-push:
